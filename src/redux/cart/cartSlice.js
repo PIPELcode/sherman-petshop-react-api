@@ -16,7 +16,6 @@ const cartSlice = createSlice({
         setVerification: (state, action) => {
             state.isVerified = action.payload;
         },
-        // agregar una funcion al carrito para que cuando el usuario no este logeado no se puede acceder al carito//
 
         addItemToCart: (state, action) => {
             state.cartItems = addItemUtil(state.cartItems, action.payload);

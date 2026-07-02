@@ -1,6 +1,14 @@
 import * as Yup from 'yup';
 
 export const checkoutSchema = Yup.object().shape({
+    email: Yup.string()
+    .email("Email inválido")
+    .matches(
+    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    "Formato de email no válido"
+    )
+    .required("El email es obligatorio"),
+
     nombre: Yup.string()
     .min(3, "Nombre demasiado corto")
     .required("El nombre es obligatorio"),
