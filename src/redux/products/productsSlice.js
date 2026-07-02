@@ -1,22 +1,23 @@
-import { createSlice } from "@reduxjs/toolkit";
-import productsData from "../../data/products.json";
+import { useState, useEffect } from 'react';
+import { getAllProducts } from "../../services/product/productServices.js";
 
-const INITIAL_STATE = {
-    products: [],
-    isLoading: false,
-    error: null,
-}
+export const useProducts = () => {
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-export const productsSlice = createSlice({
-    name: "products",
-    initialState: INITIAL_STATE,
-    reducers: {
+    useEffect(() => {
+        const fetchItems = async () => {
+            try {
+                const res = await getAllProducts();
+                setProducts(res.data);
+            } catch (error) {
+                console.error("Error cargando productos", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchItems();
+    }, []);
 
-        loadProducts: (state) => {
-            state.products = productsData; 
-        },
-    },
-});
-
-export const { loadProducts } = productsSlice.actions;
-export default productsSlice.reducer;
+    return { products, loading };
+};

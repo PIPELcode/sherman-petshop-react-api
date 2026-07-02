@@ -6,19 +6,19 @@ import storage from "redux-persist/lib/storage";
 
 import userReducer from "./user/userSlice";
 import cartReducer from "./cart/cartSlice";
-import productsReducer from "./products/productsSlice";
+
+import { FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from "redux-persist";
 
 
 const reducers = combineReducers({
     cart: cartReducer,
-    products: productsReducer,
     user: userReducer,
 })
 
 const persitConfig = {
     key: "root",
     storage,
-    whitelist: ["cart", "products", "user"],
+    whitelist: ["cart", "user"],
 
 }
 
@@ -27,6 +27,13 @@ const persistedReducer = persistReducer(persitConfig, reducers)
 
 export const store = configureStore({
     reducer: persistedReducer,
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware({
+            serializableCheck: {
+                ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+            },
+            
+        }),
 })
 
 export const persistor = persistStore(store)

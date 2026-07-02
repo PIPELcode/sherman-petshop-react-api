@@ -1,23 +1,26 @@
 import CatalogCard from "./CatalogCard/CatalogCard";
 import CatalogFilter from "./CatalogFilter/CatalogFilter";
-import { CatalogContainerSection, CatalogContent, CatalogRouteTitle, CatalogCardContainer, CatalogCardContent} from "./CatalogStyles";
-import { useDispatch, useSelector } from "react-redux";
+import { CatalogContainerSection, CatalogContent, CatalogRouteTitle, CatalogCardContainer, CatalogCardContent } from "./CatalogStyles";
 import { useState, useEffect } from "react";
-import { loadProducts } from "../../../redux/products/productsSlice";
+import { useProducts } from "../../../redux/products/productsSlice.js";
 
 const Catalog = () => {
-    const dispatch = useDispatch();
-    const products = useSelector((state) => state.products.products);
+    const { products, loading } = useProducts();
     const [selectedCategory, setSelectedCategory] = useState("Todas");
-    
-    useEffect(() => {
-        dispatch(loadProducts());
-    }, [dispatch]);
 
-    const filteredProducts =
-    selectedCategory === "Todas"
-    ? products
-    : products.filter((p) => p.category.includes(selectedCategory));
+    useEffect(() => {
+        console.log("Datos crudos recibidos:", products);
+    }, [products]);
+    
+    const safeProducts = Array.isArray(products) ? products : [];
+
+    const filteredProducts = selectedCategory === "Todas"
+        ? safeProducts
+        : safeProducts.filter((p) => {
+            return p.category?.some(cat => 
+                cat.toLowerCase() === selectedCategory.toLowerCase()
+            );
+    });
 
     return (
         <CatalogContainerSection>

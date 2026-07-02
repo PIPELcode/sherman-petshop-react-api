@@ -1,20 +1,12 @@
 import { BtnMoreProducts, ProductsContainer, ProductTitle } from './ProductsStyles'
 import { ProductContainerCards } from './ProductsStyles'
 import ProductCard from './ProductCard'
-import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
-import { loadProducts } from "../../redux/products/productsSlice";
 import { Link } from 'react-router-dom';
 
-
+import { useProducts } from "../../redux/products/productsSlice.js";
 
 const Products = () => {
-    const dispatch = useDispatch();
-    const products = useSelector((state) => state.products.products);
-
-    useEffect(() => {
-        dispatch(loadProducts()); 
-    }, [dispatch]);
+    const { products, loading } = useProducts();
 
     const bestSellers = [...products].sort(() => Math.random() - 0.5).slice(0, 3);
 
@@ -23,9 +15,9 @@ const Products = () => {
             <ProductTitle>MAS VENDIDOS</ProductTitle>
             <ProductContainerCards>
                 {
-                bestSellers.map((item) => (
+                bestSellers.map((item, index) => (
                     <ProductCard 
-                        key={item.id}
+                        key={item.id || item._id || index}
                         {...item}
                     />
                 ))

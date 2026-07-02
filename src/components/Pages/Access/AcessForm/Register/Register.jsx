@@ -2,9 +2,13 @@ import { Field, Form, Formik } from "formik"
 import { useDispatch } from "react-redux"
 import { ErrorMessage } from "formik"
 
+//estilos del registro
 import { RegisterContainerForm, RegisterForm, RegisterFormInput, RegisterFormTitle } from "./RegisterStyles"
+//estilos globales
 import { ButttonStyled } from "../../../../../styles/GlobalStyles"
-import { register } from "../../../../../redux/user/userSlice"
+//userSlice
+import { registerDB } from "../../../../../redux/user/userSlice"
+//validationSchema
 import { registerSchema } from "../../../../../utils/validationSchema"
 
 
@@ -21,9 +25,13 @@ const Register = () => {
                 <Formik 
                 initialValues={{ name: '', email: '', password: '' }}
                 validationSchema={registerSchema}
-                onSubmit={(values) => { 
-                        dispatch(register(values));
-                        alert("Usuario registrado correctamente, procede a iniciar sesión");
+                onSubmit={async (values) => { 
+                        try {
+                            await dispatch(registerDB(values)).unwrap();
+                            alert("Usuario registrado correctamente, procede a iniciar sesión");
+                        } catch (error) {
+                            alert("Error al registrarse. Intenta nuevamente.");
+                        }
                     }}
                 >
                 {() => (

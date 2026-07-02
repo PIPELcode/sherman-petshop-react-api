@@ -2,11 +2,16 @@ import { ErrorMessage, Field, Form, Formik } from "formik"
 import { useDispatch, useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
 import { useEffect } from "react"
-
-import { loginSchema } from "../../../../../utils/validationSchema"
-import { login } from "../../../../../redux/user/userSlice"
+//estilos del login
 import { LoginContainerForm, LoginErrorMessage, LoginForm, LoginFormInput, LoginFormTitle } from "./LoginStyles"
+//estilos globales
 import { ButttonStyled } from "../../../../../styles/GlobalStyles"
+//userSlice
+import { loginDB } from "../../../../../redux/user/userSlice"
+//validationSchema
+import { loginSchema } from "../../../../../utils/validationSchema"
+
+
 
 
 
@@ -32,7 +37,7 @@ const Login = () => {
                 initialValues={{email: '', password: '' }}
                 validationSchema={loginSchema}
                 onSubmit={(values) => {
-                    dispatch(login(values));
+                    dispatch(loginDB(values));
                 }}
                 >   
                 {() => (
