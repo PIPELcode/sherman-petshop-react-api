@@ -4,7 +4,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { checkoutSchema } from "../../../../utils/validationSchema"
 import { useSelector } from "react-redux"
 import emailjs from '@emailjs/browser';
-import { useDispatch } from "react-redux"
+
 
 const CartSummary = () => {
     const cartItems = useSelector((state) => state.cart.cartItems) || [];
